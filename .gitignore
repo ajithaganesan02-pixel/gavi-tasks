@@ -1,0 +1,73 @@
+# ==============================================================================
+# GaviTasks Enterprise Monorepo - Git Ignore Policy
+# Tier-1 MNC Compliance (Google / Microsoft / Amazon Standard)
+# ==============================================================================
+
+# 1. Python Bytecode & Runtime Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# 2. Testing & Quality Tool Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.ruff_cache/
+.mypy_cache/
+
+# 3. Runtime Databases & Backups (Zero Binary State in Git)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+
+# 4. Environments & Sensitive Credentials (Strict Defense-in-Depth)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+
+# 5. Node.js & Frontend Build Outputs
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 6. Operating System & IDE Specific Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~

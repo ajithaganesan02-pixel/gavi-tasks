@@ -1,0 +1,2403 @@
+/* ================================================================
+   GAVI TASKS: MOBILE NAVIGATION & FULL-WIDTH RESPONSIVE SYSTEM
+   Applies to screens below 768px (iPhone 16, standard & small mobiles)
+   ================================================================ */
+
+/* Hide mobile-only elements on desktop (>= 768px) */
+.mobile-hamburger-btn,
+.mobile-nav-backdrop,
+.mobile-nav-drawer,
+.mobile-brand-wrap,
+.mobile-header-left,
+.mobile-search-btn,
+.mobile-search-expandable,
+.mobile-avatar-badge-wrap,
+.mobile-bottom-nav,
+.more-sheet-backdrop,
+.more-bottom-sheet {
+  display: none !important;
+}
+
+/* ── Mobile Viewport Overrides (< 768px) ───────────────────────── */
+@media (max-width: 767.98px) {
+  /* 1. Global Viewport Reset */
+  html,
+  body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box !important;
+  }
+
+  /* 2. COMPLETELY HIDE DESKTOP SIDEBAR ON MOBILE */
+  .sidebar,
+  aside.sidebar {
+    display: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    position: absolute !important;
+    left: -9999px !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* 3. MAIN VIEWPORT: 100% FULL AVAILABLE MOBILE WIDTH (NO RESERVED MARGINS) */
+  .main-viewport,
+  main {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    flex: none !important;
+  }
+
+  .content-scrollable,
+  .content-area,
+  .main-content {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 16px 14px 60px !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+  }
+
+  /* 4. Top Navigation Bar on Mobile (Perfect Clean Header Alignment) */
+  .top-navbar,
+  header.top-navbar {
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    padding: 0 16px !important;
+    height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+    background: var(--bg-card, #ffffff) !important;
+    border-bottom: 1px solid var(--border-color, #e2e8f0) !important;
+  }
+
+  [data-theme='dark'] .top-navbar,
+  [data-theme='dark'] header.top-navbar {
+    background: #080808 !important;
+    border-bottom-color: #303030 !important;
+  }
+
+  /* Left Group: Hamburger + Brand Logo + Title */
+  .mobile-header-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Mobile Hamburger Button - REMOVED per user spec (replaced by modern persistent bottom nav) */
+  .mobile-hamburger-btn {
+    display: none !important;
+  }
+
+  /* Mobile Brand in Topbar */
+  .mobile-brand-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+    text-decoration: none !important;
+  }
+
+  .mobile-brand-img {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+    object-fit: cover !important;
+  }
+
+  .mobile-brand-title {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: var(--text-main, #0f172a) !important;
+    letter-spacing: -0.02em !important;
+    white-space: nowrap !important;
+  }
+
+  [data-theme='dark'] .mobile-brand-title {
+    color: #ffffff !important;
+  }
+
+  /* Hide desktop search box and profile pill on mobile */
+  .search-box-wrap,
+  .search-bar-wrap,
+  .user-profile-wrapper,
+  .user-profile-relative-box,
+  .user-profile-pill,
+  #sync-status-indicator {
+    display: none !important;
+  }
+
+  /* Right Group: 3 Clean Circular Action Buttons (Search, Theme, Notifications) */
+  .top-nav-actions,
+  .navbar-controls-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .icon-circle-btn,
+  .action-icon-btn,
+  .mobile-search-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 50% !important;
+    background: var(--bg-card, #ffffff) !important;
+    border: 1px solid var(--border-color, #e2e8f0) !important;
+    color: var(--text-main, #0f172a) !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    position: relative !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    transition: var(--transition, 0.2s ease) !important;
+  }
+
+  .mobile-avatar-badge-wrap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+  }
+
+  [data-theme='dark'] .icon-circle-btn,
+  [data-theme='dark'] .action-icon-btn,
+  [data-theme='dark'] .mobile-search-btn {
+    background: #101010 !important;
+    border-color: #303030 !important;
+    color: #f8fafc !important;
+  }
+
+  .mobile-search-btn {
+    display: inline-flex !important;
+  }
+
+  /* Notification Badge */
+  .notif-badge-pill,
+  .notif-badge-dot {
+    position: absolute !important;
+    top: -3px !important;
+    right: -3px !important;
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid var(--bg-card, #ffffff) !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3) !important;
+  }
+
+  [data-theme='dark'] .notif-badge-pill,
+  [data-theme='dark'] .notif-badge-dot {
+    border-color: #080808 !important;
+  }
+
+  /* Mobile Expandable Search Bar */
+  .mobile-search-expandable {
+    display: none;
+    width: 100% !important;
+    background: var(--bg-card, #ffffff) !important;
+    border-bottom: 1px solid var(--border-color, #e2e8f0) !important;
+    padding: 10px 16px !important;
+    box-sizing: border-box !important;
+    position: sticky !important;
+    top: 64px !important;
+    z-index: 99 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  .mobile-search-expandable.open {
+    display: block !important;
+  }
+
+  [data-theme='dark'] .mobile-search-expandable {
+    background: #0d0d0d !important;
+    border-bottom-color: #303030 !important;
+  }
+
+  .mobile-search-inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    background: var(--bg-card-sub, #f8fafc) !important;
+    border: 1px solid var(--border-color, #e2e8f0) !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+  }
+
+  [data-theme='dark'] .mobile-search-inner {
+    background: #171717 !important;
+    border-color: #303030 !important;
+  }
+
+  .mobile-search-input {
+    flex: 1 !important;
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    font-size: 0.9rem !important;
+    color: var(--text-main, #0f172a) !important;
+  }
+
+  [data-theme='dark'] .mobile-search-input {
+    color: #ffffff !important;
+  }
+
+  .mobile-search-close-btn {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-muted, #64748b) !important;
+    font-size: 1rem !important;
+    cursor: pointer !important;
+    padding: 2px 6px !important;
+  }
+
+  /* 6. Mobile Left-Sliding Navigation Drawer */
+  .mobile-nav-backdrop {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(0, 0, 0, 0.65) !important;
+    backdrop-filter: blur(4px) !important;
+    z-index: 1000 !important;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Old Side Drawer & Backdrop - REMOVED per user spec (replaced by More bottom sheet) */
+  .mobile-nav-backdrop,
+  .mobile-nav-drawer {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .drawer-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding-bottom: 16px !important;
+    border-bottom: 1px solid var(--border-color, #e2e8f0) !important;
+    margin-bottom: 18px !important;
+  }
+
+  [data-theme='dark'] .drawer-header {
+    border-bottom-color: #202020 !important;
+  }
+
+  .drawer-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+  }
+
+  .drawer-brand h3 {
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    color: var(--text-main, #0f172a) !important;
+  }
+
+  [data-theme='dark'] .drawer-brand h3 {
+    color: #ffffff !important;
+  }
+
+  .drawer-close-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    border: 1px solid var(--border-color, #e2e8f0) !important;
+    color: var(--text-muted, #64748b) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    font-size: 1.2rem !important;
+  }
+
+  [data-theme='dark'] .drawer-close-btn {
+    border-color: #303030 !important;
+    color: #94a3b8 !important;
+  }
+
+  .drawer-nav-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    flex: 1 !important;
+    overflow-y: auto !important;
+  }
+
+  .drawer-nav-item a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 12px 14px !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    color: var(--text-main, #0f172a) !important;
+    transition: background 0.15s ease !important;
+    min-height: 48px !important;
+  }
+
+  [data-theme='dark'] .drawer-nav-item a {
+    color: #f1f5f9 !important;
+  }
+
+  .drawer-nav-item a:hover {
+    background: rgba(37, 99, 235, 0.08) !important;
+  }
+
+  .drawer-nav-item a.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+  }
+
+  .drawer-nav-item a.active svg {
+    stroke: #ffffff !important;
+  }
+
+  .drawer-footer {
+    padding-top: 14px !important;
+    border-top: 1px solid var(--border-color, #e2e8f0) !important;
+    margin-top: auto !important;
+  }
+
+  [data-theme='dark'] .drawer-footer {
+    border-top-color: #202020 !important;
+  }
+
+  .drawer-logout-btn {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 12px 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    color: #ef4444 !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    cursor: pointer !important;
+    min-height: 48px !important;
+  }
+
+  /* 7. Full-Width Content Cards on Mobile */
+  .main-workspace-grid,
+  .today-overview-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ── 2-Column Categories Grid on Mobile (per Approved Design) ── */
+  .categories-grid-container {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .category-card {
+    padding: 14px 12px !important;
+    gap: 8px !important;
+    border-radius: 16px !important;
+    border-bottom: 3.5px solid var(--cat-accent-color, #6366f1) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .cat-icon-badge {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    font-size: 1.15rem !important;
+  }
+
+  .cat-actions-desktop {
+    display: none !important;
+  }
+
+  .cat-kebab-menu-wrap {
+    display: block !important;
+    position: relative !important;
+  }
+
+  .cat-main-content {
+    min-width: 0 !important;
+  }
+
+  .cat-main-content h3,
+  .cat-title-text {
+    font-size: 0.98rem !important;
+    font-weight: 800 !important;
+    margin-bottom: 2px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .cat-main-content p,
+  .cat-desc-text {
+    display: none !important;
+  }
+
+  .cat-stats-row-desktop {
+    display: none !important;
+  }
+
+  .cat-task-count-row {
+    display: block !important;
+    margin-top: 2px !important;
+  }
+
+  .cat-task-count-label {
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+  }
+
+  .cat-progress-container {
+    width: 100% !important;
+    height: 4px !important;
+    border-radius: 2px !important;
+    margin: 6px 0 !important;
+    background: var(--border-color, #e2e8f0) !important;
+  }
+
+  [data-theme='dark'] .cat-progress-container {
+    background: #282828 !important;
+  }
+
+  .cat-completed-row {
+    display: block !important;
+  }
+
+  .cat-completed-count-text {
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+  }
+
+  @media (max-width: 330px) {
+    .categories-grid-container {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* ── 2x2 Mobile Stat Cards Grid (2 Columns x 2 Rows) ──────────── */
+  .stats-grid-row,
+  .summary-stats-grid,
+  .overview-metrics-grid,
+  .categories-stats-row,
+  .date-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 16px !important;
+  }
+
+  .metric-stat-card,
+  .metric-card-item {
+    padding: 12px 10px !important;
+    gap: 8px !important;
+    border-radius: 12px !important;
+    min-height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .metric-icon-box {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    font-size: 1.1rem !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .metric-info-block {
+    min-width: 0 !important;
+    flex: 1 !important;
+    overflow: hidden !important;
+  }
+
+  .metric-info-block small {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    margin: 0 0 2px 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  .metric-info-block strong {
+    font-size: 1.2rem !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+
+  .stat-icon-wrap {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+
+  .stat-icon-wrap svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .stat-details {
+    min-width: 0 !important;
+    flex: 1 !important;
+  }
+
+  .stat-details h4 {
+    font-size: 0.76rem !important;
+    font-weight: 600 !important;
+    margin: 0 0 2px 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .stat-details .stat-number {
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+  }
+
+  .stat-card-arrow {
+    display: none !important;
+  }
+
+  /* ── Two-Column Workspace & Card Content on Mobile ───────────── */
+  .workspace-two-col,
+  .main-workspace-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .add-todo-card,
+  .todos-hub-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  /* 2:1 Layout on Mobile: Row 1 Priority & Category (2 cols 50/50), Row 2 Due Date (100% full width) */
+  .form-row-2col {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 14px !important;
+  }
+
+  .form-col-half {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .form-col-half .form-select-control {
+    width: 100% !important;
+    height: 42px !important;
+    box-sizing: border-box !important;
+  }
+
+  .form-row-duedate {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 18px !important;
+  }
+
+  .form-row-duedate .form-input-duedate,
+  .form-row-duedate input[type='date'] {
+    width: 100% !important;
+    height: 42px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fallback if form-inline-row is used: 2:1 grid */
+  .form-inline-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 16px !important;
+  }
+  .form-inline-row > div:nth-child(1) {
+    grid-column: 1 / 2 !important;
+    min-width: 0 !important;
+  }
+  .form-inline-row > div:nth-child(2) {
+    grid-column: 2 / 3 !important;
+    min-width: 0 !important;
+  }
+  .form-inline-row > div:nth-child(3) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .form-input-control,
+  .form-textarea-control,
+  .form-select-control,
+  .btn-submit-todo {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Hub Header Bar & Top Row */
+  .hub-header-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .hub-header-top-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .hub-title-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+    width: auto !important;
+  }
+
+  .view-mode-buttons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    align-self: auto !important;
+  }
+
+  .view-btn {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .filters-controls-wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .filter-pills-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .filter-pill-btn {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Mobile List View: 1 Column Full Width */
+  .todos-list-wrap.list-view {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .todos-list-wrap.list-view .todo-item-card {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    padding: 14px 12px !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile Grid View: 2 Columns Side-by-Side (2:2 Grid!) */
+  .todos-list-wrap.grid-view {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-item-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 12px 10px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-checkbox-custom {
+    margin-top: 0 !important;
+    width: 20px !important;
+    height: 20px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-header-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-title-heading {
+    font-size: 0.86rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-tags-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .todos-list-wrap.grid-view .badge-pill {
+    font-size: 0.65rem !important;
+    padding: 2px 6px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-desc-text {
+    display: none !important; /* Hide long description in compact 2-col cards */
+  }
+
+  .todos-list-wrap.grid-view .todo-footer-meta {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: auto !important;
+    font-size: 0.72rem !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-meta-left {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .todos-list-wrap.grid-view .task-combined-date-pill {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    padding: 4px 6px !important;
+    font-size: 0.68rem !important;
+    line-height: 1.3 !important;
+    gap: 2px 4px !important;
+    border-radius: 6px !important;
+  }
+
+  .todos-list-wrap.grid-view .task-combined-date-pill .date-sep-dot {
+    display: none !important;
+  }
+
+  .todos-list-wrap.grid-view .task-combined-date-pill .date-created-inline {
+    display: block !important;
+    width: 100% !important;
+    font-size: 0.64rem !important;
+    opacity: 0.85 !important;
+  }
+
+  .todos-list-wrap.grid-view .todo-actions-btns {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  .todos-list-wrap.grid-view .action-sm-btn {
+    padding: 3px 7px !important;
+    font-size: 0.68rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Today's Overview Section */
+  .today-overview-row {
+    padding: 16px 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .today-overview-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Hide redundant descriptive text on mobile for clean compact look */
+  .today-overview-sub,
+  .overview-sublabel,
+  .overview-card-desc,
+  .realtime-pill {
+    display: none !important;
+  }
+
+  .today-overview-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .overview-compact-card {
+    padding: 12px 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Todo items inside Recent Tasks */
+  .todo-hub-item-card {
+    padding: 14px 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .todo-hub-top-line {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .todo-meta-tags-row {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .section-header-box,
+  .category-page-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .btn-create-category,
+  .btn-add-todo {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ── Todos Proposed UI Alignment (Mobile Optimized) ─────────────── */
+  .filters-toolbar-card {
+    padding: 16px 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border-radius: 18px !important;
+    gap: 14px !important;
+  }
+
+  .filter-search-fullwidth {
+    width: 100% !important;
+  }
+
+  .main-task-search-wrap {
+    width: 100% !important;
+  }
+
+  .main-task-search-wrap input {
+    width: 100% !important;
+    height: 44px !important;
+    box-sizing: border-box !important;
+  }
+
+  .filter-group-block {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .filter-section-header {
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .date-pills-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .status-pills-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .btn-filter-pill {
+    height: 38px !important;
+    padding: 0 4px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* 2:1 Dropdowns Layout on Mobile: Row 1 Category & Priority (2 cols 50/50), Row 2 Sort (100% full width) */
+  .dropdowns-vertical-stack {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .dropdowns-vertical-stack > .custom-dropdown-row:nth-child(1) {
+    grid-column: 1 / 2 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .dropdowns-vertical-stack > .custom-dropdown-row:nth-child(2) {
+    grid-column: 2 / 3 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .dropdowns-vertical-stack > .custom-dropdown-row:nth-child(3) {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .custom-dropdown-row {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .custom-stacked-select {
+    width: 100% !important;
+    height: 44px !important;
+    font-size: 0.82rem !important;
+    padding: 0 28px 0 32px !important;
+    box-sizing: border-box !important;
+  }
+
+  .dropdown-leading-icon {
+    left: 10px !important;
+  }
+
+  .dropdown-trailing-chevron {
+    right: 10px !important;
+  }
+
+  /* ── Full Card Mobile Width & Zero-Overflow Sizing ──────────── */
+  .tasks-container-grid,
+  .tasks-container-list,
+  #tasks-display-target {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .todo-item-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 12px 14px !important;
+    gap: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-radius: 14px !important;
+  }
+
+  .todo-item-card.priority-urgent {
+    border-left: 4px solid #8b5cf6 !important;
+  }
+
+  .todo-item-card.priority-high {
+    border-left: 4px solid #ef4444 !important;
+  }
+
+  .todo-item-card.priority-medium {
+    border-left: 4px solid #f59e0b !important;
+  }
+
+  .todo-item-card.priority-low {
+    border-left: 4px solid #10b981 !important;
+  }
+
+  .task-desktop-actions {
+    display: none !important;
+  }
+
+  .task-meta-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 4px !important;
+  }
+
+  .task-due-date-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+  }
+
+  .task-chevron-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--text-muted) !important;
+    padding: 4px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+  }
+
+  .filters-collapsible-body.is-collapsed {
+    display: none !important;
+  }
+
+  .filters-mobile-chevron {
+    display: inline-block !important;
+  }
+
+  .task-card-body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .task-top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .task-title-clickable-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .task-title-text {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+  }
+
+  .task-badges-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+
+  .task-footer-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    border-top: 1px solid var(--border-light, #e2e8f0) !important;
+    padding-top: 8px !important;
+    margin-top: 8px !important;
+  }
+
+  [data-theme='dark'] .task-footer-row {
+    border-top-color: #262626 !important;
+  }
+
+  .task-date-container {
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .task-actions-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+
+  /* Mobile View – Task Display Changes (All Tasks List):
+       1. Description is completely hidden on mobile list.
+       2. Only Task Title, Priority, Due Date show initially.
+       3. Clicking Task Title opens Task Details View.
+    */
+  .task-desc-text {
+    display: none !important;
+  }
+
+  .task-created-timestamp {
+    display: none !important;
+  }
+
+  .task-title-clickable-wrap {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    cursor: pointer !important;
+  }
+
+  .task-detail-chevron-icon {
+    display: inline-flex !important;
+    color: var(--text-muted) !important;
+    flex-shrink: 0 !important;
+    margin-left: 8px !important;
+  }
+
+  .task-title-text {
+    cursor: pointer !important;
+    transition: color 0.15s ease !important;
+  }
+
+  .task-title-text:hover,
+  .task-title-text:active {
+    color: #2563eb !important;
+  }
+
+  /* ── Collapsible Stat Cards on Mobile ────────────────────────── */
+  .todos-header-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+    width: 100% !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+    box-sizing: border-box !important;
+  }
+
+  .todos-header-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .btn-toggle-stats {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .btn-add-todo-main {
+    height: 40px !important;
+    padding: 0 14px !important;
+    font-size: 0.88rem !important;
+    border-radius: 12px !important;
+  }
+
+  .summary-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    margin-bottom: 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .summary-stats-grid.collapsed,
+  .stats-grid-row.collapsed,
+  .overview-metrics-grid.collapsed,
+  .help-nav-grid.collapsed,
+  .date-stats-grid.collapsed {
+    display: none !important;
+  }
+
+  /* ── Unified Combined Date Badge on Mobile (Space Optimized & Box Contained) ──── */
+  .task-date-container {
+    display: flex !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .task-combined-date-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 0.72rem !important;
+    padding: 3px 7px !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    border-radius: 6px !important;
+    line-height: 1.25 !important;
+  }
+
+  .task-combined-date-pill .date-created-inline {
+    font-size: 0.68rem !important;
+    opacity: 0.8 !important;
+  }
+
+  .todo-item-card {
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    word-break: break-word !important;
+  }
+
+  /* ── Mobile Bottom Navigation Bar (Approved Proposed UI Matching) ─────── */
+  .mobile-bottom-nav {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 64px !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: 20px 20px 0 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    z-index: 1000 !important;
+    box-shadow: 0 -4px 20px rgba(99, 102, 241, 0.08) !important;
+    padding: 0 4px !important;
+    box-sizing: border-box !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav {
+    background: rgba(18, 18, 22, 0.98) !important;
+    border-top-color: #27272a !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .mobile-bottom-nav-item {
+    flex: 1 !important;
+    max-width: 58px !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    color: #64748b !important;
+    text-decoration: none !important;
+    padding: 6px 1px 4px 1px !important;
+    border-radius: 8px !important;
+    transition: color 0.15s ease !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer !important;
+  }
+
+  .mobile-bottom-nav-item svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke-width: 1.8 !important;
+    stroke: currentColor !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+    transition:
+      transform 0.2s ease,
+      stroke 0.2s ease !important;
+  }
+
+  .mobile-bottom-nav-item span {
+    font-size: 0.63rem !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    color: inherit !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .mobile-bottom-nav-item.active {
+    color: #6366f1 !important;
+  }
+
+  .mobile-bottom-nav-item.active span {
+    font-weight: 700 !important;
+  }
+
+  .mobile-bottom-nav-item.active svg {
+    stroke: #6366f1 !important;
+  }
+
+  .mobile-bottom-nav-item.active::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 3px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 18px !important;
+    height: 2.5px !important;
+    background: #6366f1 !important;
+    border-radius: 2px !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-item {
+    color: #94a3b8 !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-item.active {
+    color: #818cf8 !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-item.active span {
+    color: #818cf8 !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-item.active svg {
+    stroke: #818cf8 !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-item.active::after {
+    background: #818cf8 !important;
+  }
+
+  .mobile-bottom-nav-center-wrap {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 52px !important;
+    height: 100% !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-bottom-nav-center-wrap::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -12px !important;
+    width: 48px !important;
+    height: 26px !important;
+    background: #ffffff !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: 26px 26px 0 0 !important;
+    z-index: 1 !important;
+    box-shadow: 0 -2px 8px rgba(99, 102, 241, 0.05) !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-center-wrap::before {
+    background: #121216 !important;
+    border-top-color: #27272a !important;
+  }
+
+  .mobile-bottom-nav-center-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+    border: 3.5px solid #ffffff !important;
+    color: #ffffff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45) !important;
+    cursor: pointer !important;
+    position: relative !important;
+    z-index: 2 !important;
+    transform: translateY(-9px) !important;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease !important;
+  }
+
+  .mobile-bottom-nav-center-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: #ffffff !important;
+    stroke-width: 2.6 !important;
+  }
+
+  .mobile-bottom-nav-center-btn:hover {
+    transform: translateY(-11px) scale(1.05) !important;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.55) !important;
+  }
+
+  [data-theme='dark'] .mobile-bottom-nav-center-btn {
+    border-color: #121216 !important;
+  }
+
+  /* ── More Menu Bottom Sheet System (Proposed Final Design) ──── */
+  .more-sheet-backdrop {
+    display: block !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    z-index: 1050 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition:
+      opacity 0.28s ease,
+      visibility 0.28s ease !important;
+  }
+
+  .more-sheet-backdrop.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .more-bottom-sheet {
+    display: block !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+    background: var(--bg-card, #ffffff) !important;
+    border-radius: 24px 24px 0 0 !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.18) !important;
+    z-index: 1060 !important;
+    padding: 10px 18px calc(24px + env(safe-area-inset-bottom, 0px)) 18px !important;
+    box-sizing: border-box !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    border-top: 1px solid var(--border-color, #e2e8f0) !important;
+  }
+
+  .more-bottom-sheet.open {
+    transform: translateY(0) !important;
+  }
+
+  [data-theme='dark'] .more-bottom-sheet {
+    background: #18181b !important;
+    border-top-color: #27272a !important;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.6) !important;
+  }
+
+  .more-sheet-handle-bar {
+    display: flex !important;
+    justify-content: center !important;
+    padding: 4px 0 10px 0 !important;
+    cursor: pointer !important;
+  }
+
+  .more-sheet-handle {
+    width: 38px !important;
+    height: 4.5px !important;
+    border-radius: 3px !important;
+    background: #cbd5e1 !important;
+    transition: background 0.2s ease !important;
+  }
+
+  [data-theme='dark'] .more-sheet-handle {
+    background: #3f3f46 !important;
+  }
+
+  .more-sheet-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid var(--border-color, #f1f5f9) !important;
+  }
+
+  [data-theme='dark'] .more-sheet-header {
+    border-bottom-color: #27272a !important;
+  }
+
+  .more-sheet-title {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: var(--text-main, #0f172a) !important;
+    margin: 0 !important;
+  }
+
+  [data-theme='dark'] .more-sheet-title {
+    color: #ffffff !important;
+  }
+
+  .more-sheet-close-btn {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: var(--bg-surface, #f1f5f9) !important;
+    color: var(--text-muted, #64748b) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    cursor: pointer !important;
+    transition: var(--transition, 0.2s ease) !important;
+  }
+
+  [data-theme='dark'] .more-sheet-close-btn {
+    background: #27272a !important;
+    color: #a1a1aa !important;
+  }
+
+  .more-sheet-menu-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .more-sheet-menu-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    text-decoration: none !important;
+    color: var(--text-main, #0f172a) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+
+  .more-sheet-menu-item:hover,
+  .more-sheet-menu-item:active {
+    background: var(--bg-surface, #f8fafc) !important;
+    border-color: var(--border-color, #e2e8f0) !important;
+  }
+
+  [data-theme='dark'] .more-sheet-menu-item:hover,
+  [data-theme='dark'] .more-sheet-menu-item:active {
+    background: #202024 !important;
+    border-color: #2e2e34 !important;
+  }
+
+  .more-sheet-item-icon-box {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+  }
+
+  .more-sheet-item-icon-box.icon-settings {
+    background: rgba(99, 102, 241, 0.12) !important;
+    color: #6366f1 !important;
+  }
+
+  .more-sheet-item-icon-box.icon-help {
+    background: rgba(14, 165, 233, 0.12) !important;
+    color: #0ea5e9 !important;
+  }
+
+  .more-sheet-item-icon-box.icon-logout {
+    background: rgba(239, 68, 68, 0.12) !important;
+    color: #ef4444 !important;
+  }
+
+  .more-sheet-item-text {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .more-sheet-item-title {
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+    line-height: 1.2 !important;
+  }
+
+  [data-theme='dark'] .more-sheet-item-title {
+    color: #f8fafc !important;
+  }
+
+  .more-sheet-item-sub {
+    font-size: 0.76rem !important;
+    color: var(--text-muted, #64748b) !important;
+    margin-top: 2px !important;
+  }
+
+  [data-theme='dark'] .more-sheet-item-sub {
+    color: #94a3b8 !important;
+  }
+
+  .more-sheet-chevron {
+    font-size: 1.2rem !important;
+    color: var(--text-muted, #94a3b8) !important;
+    font-weight: 600 !important;
+  }
+
+  .mobile-bottom-nav-badge {
+    position: absolute !important;
+    top: 2px !important;
+    right: 10px !important;
+    width: 15px !important;
+    height: 15px !important;
+    border-radius: 50% !important;
+    background: #ef4444 !important;
+    color: white !important;
+    font-size: 0.62rem !important;
+    font-weight: 800 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .todos-subtitle-desktop {
+    display: none !important;
+  }
+
+  .todos-subtitle-mobile {
+    display: block !important;
+  }
+
+  /* ── Help & Support Module Mobile Layout Fixes ──────────── */
+  .help-section-card {
+    padding: 20px 16px !important;
+    border-radius: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .about-app-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 18px 14px !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .about-logo-box {
+    width: 54px !important;
+    height: 54px !important;
+    border-radius: 14px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .about-logo-box svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .about-text-content,
+  .about-app-card > div:not(.about-logo-box) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .about-app-title,
+  .about-app-card h3 {
+    font-size: 1.12rem !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    word-break: break-word !important;
+    margin-bottom: 6px !important;
+  }
+
+  .about-app-version,
+  .about-app-card p {
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+    word-break: break-word !important;
+    margin-bottom: 10px !important;
+  }
+
+  .about-footer-meta,
+  .about-app-card div[style*='display: flex'] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px 10px !important;
+    font-size: 0.78rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .about-footer-meta .about-link {
+    color: #2563eb !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+
+  .about-footer-meta .about-sep {
+    color: var(--text-sub, #94a3b8) !important;
+  }
+
+  .about-footer-meta .about-copy {
+    color: var(--text-muted, #64748b) !important;
+    word-break: break-word !important;
+    width: 100% !important;
+    margin-top: 4px !important;
+  }
+
+  .content-scrollable,
+  .main-viewport,
+  .dashboard-container,
+  .todos-page-container,
+  .categories-page-container,
+  .calendar-page-container,
+  .help-page-container {
+    padding-bottom: 85px !important;
+  }
+}
+
+/* ================================================================
+   UNIVERSAL COLLAPSIBLE STAT CARDS SYSTEM (DESKTOP & MOBILE)
+   Applies across Dashboard, Todos, Categories, Help & Calendar
+   ================================================================ */
+.btn-toggle-stats {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  color: var(--text-main, #0f172a);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+[data-theme='dark'] .btn-toggle-stats {
+  background: #141414;
+  border-color: #2e2e2e;
+  color: #e5e7eb;
+}
+
+.btn-toggle-stats:hover {
+  background: var(--bg-surface, #f8fafc);
+  border-color: var(--primary, #2563eb);
+  color: var(--primary, #2563eb);
+  transform: translateY(-1px);
+}
+
+.stats-collapse-chevron {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-toggle-stats.collapsed .stats-collapse-chevron {
+  transform: rotate(180deg);
+}
+
+.summary-stats-grid.collapsed,
+.stats-grid-row.collapsed,
+.overview-metrics-grid.collapsed,
+.help-nav-grid.collapsed,
+.date-stats-grid.collapsed,
+.today-overview-grid.collapsed,
+.overview-cards-grid.collapsed {
+  display: none !important;
+}
+
+/* ── Settings Page Mobile Responsive Ergonomics (< 768px only) ───────────────── */
+@media (max-width: 768px) {
+  .settings-header-banner {
+    margin-bottom: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .settings-header-banner h1 {
+    font-size: 1.4rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .settings-layout-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  /* Category Pills Strip: Horizontal scrollable strip of pills on mobile */
+  .settings-nav-card {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 90 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+  }
+
+  [data-theme='dark'] .settings-nav-card {
+    background: rgba(16, 16, 16, 0.96) !important;
+    border-color: #303030 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  .settings-nav-card::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .settings-category-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: max-content !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .settings-cat-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    width: auto !important;
+    padding: 7px 14px !important;
+    border-radius: 9999px !important;
+    font-size: 0.84rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  .settings-cat-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* Full-Width Settings Panels & Cards */
+  .settings-content-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .settings-section-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .card-header-block {
+    margin-bottom: 16px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .card-header-block h3 {
+    font-size: 1.15rem !important;
+  }
+
+  .settings-rows-list {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  /* Mobile Form Rows Ergonomics: Full-width stacked controls for selects and inputs */
+  .settings-row-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid var(--border-light) !important;
+  }
+
+  /* Toggle Switch rows remain horizontal with clean label-switch alignment */
+  .settings-row-item:has(.toggle-switch-wrap):not(:has(.settings-select-ctrl)):not(
+      :has(.settings-input-ctrl)
+    ) {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  /* Full-width responsive select & input controls on mobile: perfectly contained within screen */
+  .settings-row-item .settings-select-ctrl,
+  .settings-row-item .settings-input-ctrl {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    height: 44px !important;
+    font-size: 0.92rem !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+  }
+
+  .row-meta-info {
+    width: 100% !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .row-meta-info h4 {
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    margin-bottom: 2px !important;
+  }
+
+  .row-meta-info p {
+    font-size: 0.8rem !important;
+    color: var(--text-muted) !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Action Bar on Mobile */
+  .settings-action-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    padding: 14px 16px !important;
+  }
+}
+
+/* ── Settings Page Mobile Responsive Ergonomics (< 768px only) ───────────────── */
+@media (max-width: 768px) {
+  .settings-header-banner {
+    margin-bottom: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .settings-header-banner h1 {
+    font-size: 1.4rem !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .settings-layout-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  /* Category Pills Strip: Horizontal scrollable strip of pills on mobile */
+  .settings-nav-card {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 90 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 8px 10px !important;
+    margin-bottom: 6px !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+  }
+
+  [data-theme='dark'] .settings-nav-card {
+    background: rgba(16, 16, 16, 0.96) !important;
+    border-color: #303030 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85) !important;
+  }
+
+  .settings-nav-card::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .settings-category-list {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: max-content !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .settings-cat-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    width: auto !important;
+    padding: 7px 14px !important;
+    border-radius: 9999px !important;
+    font-size: 0.84rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  .settings-cat-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* Full-Width Settings Panels & Cards */
+  .settings-content-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .settings-section-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .card-header-block {
+    margin-bottom: 16px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .card-header-block h3 {
+    font-size: 1.15rem !important;
+  }
+
+  .settings-rows-list {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  /* Mobile Form Rows Ergonomics: Full-width stacked controls for selects and inputs */
+  .settings-row-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid var(--border-light) !important;
+  }
+
+  /* Toggle Switch rows remain horizontal with clean label-switch alignment */
+  .settings-row-item:has(.toggle-switch-wrap):not(:has(.settings-select-ctrl)):not(
+      :has(.settings-input-ctrl)
+    ) {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  /* Full-width responsive select & input controls on mobile: perfectly contained within screen */
+  .settings-row-item .settings-select-ctrl,
+  .settings-row-item .settings-input-ctrl {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    height: 44px !important;
+    font-size: 0.92rem !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+  }
+
+  .row-meta-info {
+    width: 100% !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .row-meta-info h4 {
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+    color: var(--text-main) !important;
+    margin-bottom: 2px !important;
+  }
+
+  .row-meta-info p {
+    font-size: 0.8rem !important;
+    color: var(--text-muted) !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Action Bar on Mobile */
+  .settings-action-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    padding: 14px 16px !important;
+  }
+}

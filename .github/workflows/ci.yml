@@ -1,0 +1,53 @@
+name: GaviTasks Enterprise CI
+
+on:
+  push:
+    branches: [ feature/*, develop, watchman-develop ]
+  pull_request:
+    branches: [ develop, watchman-develop ]
+
+jobs:
+  backend-lint-test:
+    name: Backend Validation (FastAPI & SQLAlchemy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        working-directory: ./TODO_APP-main/backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest httpx
+
+      - name: Run FastAPI Unit Tests and Isolation Verification
+        working-directory: ./TODO_APP-main/backend
+        run: |
+          python -m pytest tests -v
+
+  frontend-build-check:
+    name: Frontend Validation (React 19, TypeScript, Tailwind v4)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: './TODO_APP-main/frontend/package-lock.json'
+
+      - name: Install Frontend Dependencies
+        working-directory: ./TODO_APP-main/frontend
+        run: npm ci
+
+      - name: Compile TypeScript & Build Production Bundle
+        working-directory: ./TODO_APP-main/frontend
+        run: npm run build
+

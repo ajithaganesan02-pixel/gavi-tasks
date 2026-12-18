@@ -1,0 +1,55 @@
+version: '3.8'
+
+# GaviTasks Production Docker Compose Orchestration
+# Usage: docker compose -f docker-compose.prod.yml up -d --build
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../infra/docker/Dockerfile.backend
+    container_name: gavitasks_backend_prod
+    restart: always
+    environment:
+      - DATABASE_URL=sqlite:////app/data/gavi_tasks.db
+      - ENVIRONMENT=production
+      - CORS_ORIGINS=${CORS_ORIGINS:-["http://localhost:8087","http://localhost:80"]}
+      - SECRET_KEY=${SECRET_KEY:-gavi_prod_secret_key_change_me_in_production}
+    volumes:
+      - gavitasks_db_storage:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - gavitasks_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../infra/docker/Dockerfile.frontend
+    container_name: gavitasks_frontend_prod
+    restart: always
+    ports:
+      - "${PORT:-80}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - gavitasks_network
+
+volumes:
+  gavitasks_db_storage:
+    name: gavitasks_db_storage
+
+networks:
+  gavitasks_network:
+    name: gavitasks_network
